@@ -4,12 +4,13 @@
 #include <cstdlib>
 using namespace std;
 
-
+// Function 1: joinWords
 std::string joinWords(const std:: string words[], int startIndex, int count){ 
-/*  Function 1: joinWords(helper):
-What it does: This helper function takes several words from an array and glues them together 
-into one string with spaces between them. You'll use this to create prefixes when order > 1.
-*/
+    /*
+    What it does: This helper function takes several words from an array and glues them together 
+    into one string with spaces between them. You'll use this to create prefixes when order > 1.
+    */
+
     string result;
     for (int i = 0; i < count ; i++){
 
@@ -22,4 +23,26 @@ into one string with spaces between them. You'll use this to create prefixes whe
     }
     return result; 
 
+}
+
+// Function 2: readWordsFromFile
+int readWordsFromFile(std::string filename, std::string words[], int maxWords){
+    /*
+    What it does: Opens a text file and reads whitespace-separated words into the array, 
+    stopping at maxWords. Punctuation and capitalization stay attached to the words.
+    Additional words beyond the capacity are not used.
+    */
+    
+    ifstream inputFile; // creating ifstream object
+    inputFile.open(filename); 
+    if (!inputFile.is_open()) { // case (checks if file is opened or not)
+        return -1;
+    }
+    int counter = 0;
+    while ( counter < maxWords && inputFile >> words[counter]){
+        counter += 1;
+
+    }
+    inputFile.close();
+    return counter;
 }
