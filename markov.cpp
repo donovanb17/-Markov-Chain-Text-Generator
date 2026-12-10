@@ -11,9 +11,14 @@ What it does: This helper function takes several words from an array and glues t
 into one string with spaces between them. You'll use this to create prefixes when order > 1.
 */
     string result;
-    for (int i = 0; i < count - 1; i++){
+    for (int i = 0; i < count ; i++){
+
         result += words[startIndex + i];
-        
+
+        if (i < count - 1){ // if not last word, can add space
+            result += " ";
+        }
+
     }
     return result; 
 
