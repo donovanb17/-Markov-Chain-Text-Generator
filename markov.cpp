@@ -127,5 +127,50 @@ std::string generateText(const std::string prefixes[], const std::string suffixe
     /* "walks" the Markov chain to generate new text. It picks a random starting point,
     then keeps asking "what word comes next?" over and over, building up a sentence word by word.
     */
+    string currentPrefix = getRandomPrefix(prefixes, chainSize); // get a starting prefix
+    if (chainSize <= 0 || order < 1 || order > 3 || numWords < order){
+        return "";
+    }
+
+
+    string result;
+
+    result += currentPrefix; 
+    std::string currentWords[3];
+    string temp = "";
+    int wordIndex = 0;
+    for (int i = 0; i < currentPrefix.length(); i++){
+        if (currentPrefix[i] == ' ' ){
+            currentWords[wordIndex] = temp;
+            wordIndex++;
+            temp = "";
+        }
+        else {
+            temp += currentPrefix[i];
+        }
+    }
+    currentWords[wordIndex] = temp;
+
+    int foo = (numWords - order);
+
+    for (int i = 0; i < foo; i++){
+    string newword = getRandomSuffix(prefixes, suffixes,
+                            chainSize, currentPrefix);
+    if (newword == ""){
+        break;
+    }        
+    result += " " + newword;
+
+    for (int j = 0; j < order - 1; j++){
+        currentWords[j] = currentWords[j + 1];
+    }
+    currentWords[order - 1] = newword;
+    currentPrefix = joinWords(currentWords, 0, order);
+    }
+
+    return result;
+
+
+
 
 }                         

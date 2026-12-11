@@ -32,12 +32,12 @@ g++ -std=c++17 main.cpp markov.cpp -o markov
 } */
 
 int main() {
-    srand(time(0));   // seed once, at the start of main
+    // srand(time(0));   // seed once, at the start of main
 
     // The spec's example chain
     string prefixes[] = {"the", "cat", "the", "the"};
     string suffixes[] = {"cat", "sat", "dog", "bird"};
-
+    cout << generateText(prefixes, suffixes, 4, 1, 20) << endl;
     /* cout << "--- order 1 (expect 3 pairs) ---" << endl;
     size = buildMarkovChain(words, 4, 1, prefixes, suffixes, 100);
     printChain(prefixes, suffixes, size);
@@ -69,11 +69,12 @@ int main() {
     cout << buildMarkovChain(words, 4, 1, prefixes, suffixes, 2)
          << "  maxChainSize 2 (expect 2: stops at capacity)" << endl;
 
-    */
+    
 
     for (int i = 0; i < 10; i++) {
         std::cout << getRandomSuffix(prefixes, suffixes, 4, "the") << std::endl;
     }
+    */
 
     return 0;
 }
