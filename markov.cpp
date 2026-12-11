@@ -105,7 +105,27 @@ finding all the ones with "the cat" on the front, and randomly picking one to se
         }
     }
     return "";
-
-
-    
 }
+
+// Function 5: getRandomPrefix
+std::string getRandomPrefix(const std::string prefixes[], int chainSize){
+    /* this function just picks a random prefix from your chain to use as the
+    starting point for text generation. It's like closing your eyes and pointing
+     at a random flashcard to start with. */
+
+     if (chainSize <= 0){
+        return "";
+     }
+     int RandIndex = rand() % chainSize;
+     return prefixes[RandIndex];
+}
+
+// Function 6: generateText
+std::string generateText(const std::string prefixes[], const std::string suffixes[],
+                         int chainSize, int order, int numWords)
+{
+    /* "walks" the Markov chain to generate new text. It picks a random starting point,
+    then keeps asking "what word comes next?" over and over, building up a sentence word by word.
+    */
+
+}                         
