@@ -46,3 +46,30 @@ int readWordsFromFile(std::string filename, std::string words[], int maxWords){
     inputFile.close();
     return counter;
 }
+
+// Function 3: buildMarkovChain
+int buildMarkovChain(const std::string words[], int numWords, int order,
+                     std::string prefixes[], std::string suffixes[],
+                     int maxChainSize) 
+{
+    if (order > 1 && order < 3 || numWords <= order || maxChainSize <= 0){
+        return 0;
+    }
+    int count = 0;
+    int i = 0;
+
+    while ( i < numWords - order && count < maxChainSize){
+        string prefix = joinWords(words, i, order);
+        string suffix = words[i + order];
+        prefixes[count] = prefix;
+        suffixes[count] = suffix;
+
+        i++;
+        count++;
+
+
+    }
+    return count;
+
+
+}                     
