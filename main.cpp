@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <cstdlib>
+#include <ctime>
 #include "markov.h"
 using namespace std;
 
@@ -22,19 +24,21 @@ g++ -std=c++17 main.cpp markov.cpp -o markov
     //    std::cout << words[i] << std::endl;
     //}
 
-void printChain(const string prefixes[], const string suffixes[], int size) {
+/* void printChain(const string prefixes[], const string suffixes[], int size) {
     cout << "returned " << size << endl;
     for (int i = 0; i < size; i++) {
         cout << "  [" << prefixes[i] << "] -> [" << suffixes[i] << "]" << endl;
     }
-}
+} */
 
 int main() {
-    string words[] = {"the", "cat", "sat", "down"};
-    string prefixes[100], suffixes[100];
-    int size;
+    srand(time(0));   // seed once, at the start of main
 
-    cout << "--- order 1 (expect 3 pairs) ---" << endl;
+    // The spec's example chain
+    string prefixes[] = {"the", "cat", "the", "the"};
+    string suffixes[] = {"cat", "sat", "dog", "bird"};
+
+    /* cout << "--- order 1 (expect 3 pairs) ---" << endl;
     size = buildMarkovChain(words, 4, 1, prefixes, suffixes, 100);
     printChain(prefixes, suffixes, size);
     // expect: [the]->[cat]  [cat]->[sat]  [sat]->[down]
@@ -64,6 +68,12 @@ int main() {
     cout << buildMarkovChain(words, 4, 1, prefixes, suffixes, 0) << "  maxChainSize 0" << endl;
     cout << buildMarkovChain(words, 4, 1, prefixes, suffixes, 2)
          << "  maxChainSize 2 (expect 2: stops at capacity)" << endl;
+
+    */
+
+    for (int i = 0; i < 10; i++) {
+        std::cout << getRandomSuffix(prefixes, suffixes, 4, "the") << std::endl;
+    }
 
     return 0;
 }

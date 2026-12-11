@@ -51,6 +51,10 @@ int readWordsFromFile(std::string filename, std::string words[], int maxWords){
 int buildMarkovChain(const std::string words[], int numWords, int order,
                      std::string prefixes[], std::string suffixes[],
                      int maxChainSize) 
+/* This function scans through all the words and records "what comes after what."
+It's like making flashcards: on the front of each card you write a word (or words), 
+and on the back you write the word that came after it. 
+*/                     
 {
     if (order > 1 && order < 3 || numWords <= order || maxChainSize <= 0){
         return 0;
@@ -66,10 +70,42 @@ int buildMarkovChain(const std::string words[], int numWords, int order,
 
         i++;
         count++;
-
-
     }
     return count;
-
-
 }                     
+
+
+// Function 4: getRandomSuffix
+std::string getRandomSuffix(const std::string prefixes[], const std::string suffixes[],
+                            int chainSize, std::string currentPrefix)
+/* Given a prefix like "the cat", this function finds ALL the entries in the chain that have that prefix,
+then randomly picks one of the corresponding suffixes. It's like flipping through your flashcards,
+finding all the ones with "the cat" on the front, and randomly picking one to see what's on the back.
+*/                            
+{   
+    int matchCount = 0;
+    for (int i = 0; i < chainSize - 1; i++){
+        if (prefixes[i] == currentPrefix){
+            matchCount++;
+        }
+    }
+    if (matchCount == 0){
+        return "";
+    }
+
+    int pick = rand() % matchCount;
+    int SecondCounter = 0;
+    for (int i = 0; i < chainSize - 1; i++){
+        if(prefixes[i] == currentPrefix){
+            if (SecondCounter == pick){
+                return suffixes[i];
+            }
+        SecondCounter++;     
+
+        }
+    }
+    return "";
+
+
+    
+}
